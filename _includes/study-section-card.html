@@ -1,0 +1,13 @@
+<article class="card-wrapper card">
+  <a href="{{ include.section.url | relative_url }}" class="post-preview row g-0">
+    <div class="col-md-12">
+      <div class="card-body d-flex flex-column">
+        {% if include.child %}
+          <h3 class="card-title my-2 mt-md-0">{{ include.section.title | escape }}</h3>
+        {% else %}
+          <h2 class="card-title my-2 mt-md-0">{{ include.section.title | escape }}</h2>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</article>

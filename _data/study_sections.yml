@@ -1,0 +1,15 @@
+- title: 전공
+  url: /major/
+- title: 동아리 활동
+  url: /club/
+- title: 프로젝트
+  url: /projects/
+- title: CTF
+  url: /ctf/
+  children:
+    - title: Dreamhack
+      url: /ctf/dreamhack/
+    - title: 교내 CTF
+      url: /ctf/school/
+    - title: 교외 CTF
+      url: /ctf/external/

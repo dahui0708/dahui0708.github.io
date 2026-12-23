@@ -4,16 +4,55 @@ title: HOME
 permalink: /
 ---
 
-<ul>
-  <li><a href="{{ '/major/' | relative_url }}">전공</a></li>
-  <li><a href="{{ '/club/' | relative_url }}">동아리 활동</a></li>
-  <li><a href="{{ '/projects/' | relative_url }}">프로젝트</a></li>
-  <li>
-    <a href="{{ '/ctf/' | relative_url }}">CTF</a>
-    <ul>
-      <li><a href="{{ '/ctf/dreamhack/' | relative_url }}">Dreamhack</a></li>
-      <li><a href="{{ '/ctf/school/' | relative_url }}">교내 CTF</a></li>
-      <li><a href="{{ '/ctf/external/' | relative_url }}">교외 CTF</a></li>
-    </ul>
-  </li>
-</ul>
+<style>
+  #post-list .study-ctf > summary {
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+
+  #post-list .study-ctf > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #post-list .study-ctf > summary .when-open,
+  #post-list .study-ctf[open] > summary .when-closed {
+    display: none;
+  }
+
+  #post-list .study-ctf[open] > summary .when-open {
+    display: inline;
+  }
+
+  #post-list .study-ctf > summary:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+  }
+</style>
+
+<div id="post-list" class="flex-grow-1 px-xl-1">
+  {% for section in site.data.study_sections %}
+    {% if section.children %}
+      <details class="card-wrapper card study-ctf">
+        <summary class="post-preview row g-0">
+          <span class="col-md-12">
+            <span class="card-body d-flex flex-column">
+              <span class="card-title my-2 mt-md-0">{{ section.title | escape }}</span>
+              <span class="post-meta">
+                <span class="when-closed">하위 분류 펼치기</span>
+                <span class="when-open">하위 분류 접기</span>
+              </span>
+            </span>
+          </span>
+        </summary>
+        <div class="ps-3 ps-md-4 pt-3">
+          {% for child in section.children %}
+            {% include study-section-card.html section=child child=true %}
+          {% endfor %}
+        </div>
+      </details>
+    {% else %}
+      {% include study-section-card.html section=section %}
+    {% endif %}
+  {% endfor %}
+</div>
